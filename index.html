@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sekai 166 Original Games 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            color: #ffffff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #ff9a00, #ff6d00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(255, 154, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #b0b0b0;
+            margin-bottom: 20px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: rgba(255, 154, 0, 0.2);
+            border: 1px solid #ff9a00;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: rgba(255, 154, 0, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 154, 0, 0.3);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        th {
+            background: rgba(255, 154, 0, 0.2);
+            padding: 15px;
+            text-align: left;
+            font-size: 1.1em;
+            border-bottom: 2px solid #ff9a00;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        tr:hover {
+            background: rgba(255, 154, 0, 0.1);
+        }
+
+        .game-title {
+            color: #ff9a00;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .game-title:hover {
+            color: #ff6d00;
+            text-shadow: 0 0 10px rgba(255, 154, 0, 0.5);
+        }
+
+        .game-link {
+            color: #4fc3f7;
+            text-decoration: none;
+            display: inline-block;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .game-link:hover {
+            color: #29b6f6;
+            text-shadow: 0 0 10px rgba(79, 195, 247, 0.5);
+        }
+
+        .game-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: all 2s ease;
+            cursor: pointer;
+        }
+
+        .game-image:hover {
+            filter: hue-rotate(30deg) saturate(1.5);
+            box-shadow: 0 0 20px rgba(255, 154, 0, 0.7);
+            transform: scale(1.05);
+        }
+
+        .voice-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: #4caf50;
+            border-radius: 50%;
+            margin-left: 5px;
+            animation: pulse 1.5s infinite;
+            opacity: 0;
+        }
+
+        .speaking .voice-indicator {
+            opacity: 1;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(76, 175, 80, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(76, 175, 80, 0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .filter-input {
+            padding: 10px 15px;
+            width: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            color: white;
+            font-size: 1em;
+        }
+
+        .filter-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: #b0b0b0;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .table-container {
+                font-size: 0.9em;
+            }
+            
+            .game-image {
+                width: 80px;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sekai 166 Original Games 2026</h1>
+            <p class="subtitle">Koleksyon ng mga orihinal na laro mula sa Sekai</p>
+        </header>
+
+        <div class="controls">
+            <button class="btn" id="maleVoiceBtn">Lalaking Boses</button>
+            <button class="btn" id="femaleVoiceBtn">Babaying Boses</button>
+            <button class="btn" id="stopVoiceBtn">Hinto ang Boses</button>
+        </div>
+
+        <div class="filter-container">
+            <input type="text" class="filter-input" id="searchInput" placeholder="Maghanap ng laro...">
+        </div>
+
+        <div class="table-container">
+            <table id="gamesTable">
+                <thead>
+                    <tr>
+                        <th>Bilang</th>
+                        <th>Larawan</th>
+                        <th>Pamagat ng Laro</th>
+                        <th>Kategorya</th>
+                        <th>Mga Link</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Game 1 -->
+                    <tr>
+                        <td>1</td>
+                        <td><img src="https://picsum.photos/seed/game1/100/100.jpg" alt="Game 1" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Community Game 1">Sekai Community Game 1</span><span class="voice-indicator"></span></td>
+                        <td>Komunidad</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/community/bda28145-dc04-4fb5-82c4-719751c46261?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiJiZGEyODE0NS1kYzA0LTRmYjUtODJjNC03MTk3NTFjNDYyNjEifQ.vJxJ5DL8H0Zxhf-JmenXYCVDq_ptcc_PDOuckqh374k&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_bda28145-dc04-4fb5-82c4-719751c46261_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPepXFleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHkRCHw6dskdxGaFygkwTTnZKo5LCz4gCUW4-xuEKSVyQnv5mlAp3Y6-vRR1q_aem_PreGcgpLCrC-G5_UwqZtRQ" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Community Game 1">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 2 -->
+                    <tr>
+                        <td>2</td>
+                        <td><img src="https://picsum.photos/seed/game2/100/100.jpg" alt="Game 2" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Personal Game 2">Sekai Personal Game 2</span><span class="voice-indicator"></span></td>
+                        <td>Personal</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/de2ef3f8-2763-489d-b01e-c0b6a9b7bc00?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiJkZTJlZjNmOC0yNzYzLTQ4OWQtYjAxZS1jMGI2YTliN2JjMDAifQ.XO7kNXFpmOZ35zY-oyGZhPCvOgXtBEyRP2zuh6-6nwI&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_de2ef3f8-2763-489d-b01e-c0b6a9b7bc00_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPepalleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHgU_JsOaVxREKldCVnBlk5moVou40aLlrSwfKqtQONfPxrUa9d601Lk6Vhao_aem_zUCopYhAUwVTdG_Rr6UpjA" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Personal Game 2">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 3 -->
+                    <tr>
+                        <td>3</td>
+                        <td><img src="https://picsum.photos/seed/game3/100/100.jpg" alt="Game 3" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Adventure Game 3">Sekai Adventure Game 3</span><span class="voice-indicator"></span></td>
+                        <td>Abentura</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/e0dba16f-1209-4922-949a-7872634c01cc?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiJlMGRiYTE2Zi0xMjA5LTQ5MjItOTQ5YS03ODcyNjM0YzAxY2MifQ.cuctEsAVeKULD78S1SNBCd4CH4ky52yasYyw__NOow4&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_e0dba16f-1209-4922-949a-7872634c01cc_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPepdZleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHhnF_nMXg_WQhMJs5YrO45uinCZh8I0WIsVTquepJpvT7djkYBmp0dnPd3j4_aem_jEqqr4CO-eiFm37Jc44Vhw" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Adventure Game 3">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 4 -->
+                    <tr>
+                        <td>4</td>
+                        <td><img src="https://picsum.photos/seed/game4/100/100.jpg" alt="Game 4" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Mystery Game 4">Sekai Mystery Game 4</span><span class="voice-indicator"></span></td>
+                        <td>Misteryo</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/a57330c4-40c9-4b39-ba17-bfbc27fdaf3b?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiJhNTczMzBjNC00MGM5LTRiMzktYmExNy1iZmJjMjdmZGFmM2IifQ.zeCiLvkyJSDgLrctgNGfkwax36tUXbWLWpMGR2odCfE&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_a57330c4-40c9-4b39-ba17-bfbc27fdaf3b_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPepeZleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvs6HEh9aJFRqLMcWeE7YcuVjbI5Wku_nxBJR1jhCG9TiTzuD9v3PDUbA_yU_aem_yKZ1O9_oyllJ08NaW-6rgA" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Mystery Game 4">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 5 -->
+                    <tr>
+                        <td>5</td>
+                        <td><img src="https://picsum.photos/seed/game5/100/100.jpg" alt="Game 5" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Fantasy Game 5">Sekai Fantasy Game 5</span><span class="voice-indicator"></span></td>
+                        <td>Fantasiya</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/8d01cbef-b0c1-4997-9fbd-507c6550920a?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI4ZDAxY2JlZi1iMGMxLTQ5OTctOWZiZC01MDdjNjU1MDkyMGEifQ.nIx2_Kq353ZuxLK5oZMFrl_hlmT7sHrLX1u78merkow&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_8d01cbef-b0c1-4997-9fbd-507c6550920a_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPepgFleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHiklDx7ijHzoxqArV9Z9Gp1WEcOxF04Of07ashoguONR-wy3zB88RQ9NXTjP_aem_1LpZ7_UzXUUKAefYuN1k6A" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Fantasy Game 5">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 6 -->
+                    <tr>
+                        <td>6</td>
+                        <td><img src="https://picsum.photos/seed/game6/100/100.jpg" alt="Game 6" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Action Game 6">Sekai Action Game 6</span><span class="voice-indicator"></span></td>
+                        <td>Aksyon</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/e9aec9e2-296d-44da-940e-1c423dacc7c7?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiJlOWFlYzllMi0yOTZkLTQ0ZGEtOTQwZS0xYzQyM2RhY2M3YzcifQ.vFQAEhsUxJEAev4EtJNkO6OPk_7GcO5Ppcy7Ki_1y1M&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_e9aec9e2-296d-44da-940e-1c423dacc7c7_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPezXRleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHo8umt7wBhaX3Vz_-8CtWLTzyRN2ZRT53GAF7tAA9BnF6iilTt_AIYT6nhUe_aem_Q9FEF2oPMkFnXhPX57PweA" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Action Game 6">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 7 -->
+                    <tr>
+                        <td>7</td>
+                        <td><img src="https://picsum.photos/seed/game7/100/100.jpg" alt="Game 7" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Puzzle Game 7">Sekai Puzzle Game 7</span><span class="voice-indicator"></span></td>
+                        <td>Puzzle</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/28a586e0-891a-4a8d-93d8-2aeabf05d550?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiIyOGE1ODZlMC04OTFhLTRhOGQtOTNkOC0yYWVhYmYwNWQ1NTAifQ.rwwFxFUtjTM0LyEUfPjVU6n_QypIyGdEnYgKPv6OSgU&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_28a586e0-891a-4a8d-93d8-2aeabf05d550_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPeph9leHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHiklDx7ijHzoxqArV9Z9Gp1WEcOxF04Of07ashoguONR-wy3zB88RQ9NXTjP_aem_1LpZ7_UzXUUKAefYuN1k6A" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Puzzle Game 7">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 8 -->
+                    <tr>
+                        <td>8</td>
+                        <td><img src="https://picsum.photos/seed/game8/100/100.jpg" alt="Game 8" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Racing Game 8">Sekai Racing Game 8</span><span class="voice-indicator"></span></td>
+                        <td>Racing</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/8575ebfb-18d1-4f4d-92ca-cb64f80be69a?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI4NTc1ZWJmYi0xOGQxLTRmNGQtOTJjYS1jYjY0ZjgwYmU2OWEifQ.fLTms3H-q-kjj3Yd-yfz_86SrZdebUSVHeNPEqxVcDw&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_8575ebfb-18d1-4f4d-92ca-cb64f80be69a_5612237_sms&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPepitleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvGlf3SjJU6zLiojDtPhBeS3KSqn7tAsabz0TWhGeQA0ymcea8zX_9Se3Px1_aem__KTkgKUBGSsrrpPix7op-w" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Racing Game 8">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 9 -->
+                    <tr>
+                        <td>9</td>
+                        <td><img src="https://picsum.photos/seed/game9/100/100.jpg" alt="Game 9" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Strategy Game 9">Sekai Strategy Game 9</span><span class="voice-indicator"></span></td>
+                        <td>Stratehiya</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/8ec4a541-84f7-473d-9caf-81d28f554f3f?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI4ZWM0YTU0MS04NGY3LTQ3M2QtOWNhZi04MWQyOGY1NTRmM2YifQ.au8sRUI1U-3x1cWHBtdpOnJYDmFlkjoO952IIhOq0qU&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_8ec4a541-84f7-473d-9caf-81d28f554f3f_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPepjdleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHgU_JsOaVxREKldCVnBlk5moVou40aLlrSwfKqtQONfPxrUa9d601Lk6Vhao_aem_zUCopYhAUwVTdG_Rr6UpjA" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Strategy Game 9">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 10 -->
+                    <tr>
+                        <td>10</td>
+                        <td><img src="https://picsum.photos/seed/game10/100/100.jpg" alt="Game 10" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Sports Game 10">Sekai Sports Game 10</span><span class="voice-indicator"></span></td>
+                        <td>Isports</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/d73bd0ef-90e3-440a-a100-c215408738e3?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiJkNzNiZDBlZi05MGUzLTQ0MGEtYTEwMC1jMjE1NDA4NzM4ZTMifQ.AEr0P2mPl9qJ8cO1Q__aaMV7MmgJoNqf8Ec9VX_if-8&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_d73bd0ef-90e3-440a-a100-c215408738e3_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPeplhleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvs6HEh9aJFRqLMcWeE7YcuVjbI5Wku_nxBJR1jhCG9TiTzuD9v3PDUbA_yU_aem_yKZ1O9_oyllJ08NaW-6rgA" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Sports Game 10">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 11 -->
+                    <tr>
+                        <td>11</td>
+                        <td><img src="https://picsum.photos/seed/game11/100/100.jpg" alt="Game 11" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Simulation Game 11">Sekai Simulation Game 11</span><span class="voice-indicator"></span></td>
+                        <td>Simulasyon</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/1f7b8c66-1b13-4376-91b8-d2acdffeb4c4?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiIxZjdiOGM2Ni0xYjEzLTQzNzYtOTFiOC1kMmFjZGZmZWI0YzQifQ.MdLJrR_rGqJ2nxJSsBUVL3im42uJXkKGkQvgefNRf9I&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_1f7b8c66-1b13-4376-91b8-d2acdffeb4c4_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPepmRleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvCm4Hghq9c0p6B5ukAc4FjS42J3Pi2JW8rQcIp_mXYSeNxLvJJHAjNTDfJN_aem_CAZGKqaz42RY4dJn66UQkA" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Simulation Game 11">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 12 -->
+                    <tr>
+                        <td>12</td>
+                        <td><img src="https://picsum.photos/seed/game12/100/100.jpg" alt="Game 12" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai RPG Game 12">Sekai RPG Game 12</span><span class="voice-indicator"></span></td>
+                        <td>RPG</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/87b3e1e1-1310-4b4d-894a-48fa2e490e4b?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI4N2IzZTFlMS0xMzEwLTRiNGQtODk0YS00OGZhMmU0OTBlNGIifQ.SfRkhh3hcULF4w-zLNEj_CPovcFRRTDDrHQUKeuuGkY&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_87b3e1e1-1310-4b4d-894a-48fa2e490e4b_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPepnBleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHhnF_nMXg_WQhMJs5YrO45uinCZh8I0WIsVTquepJpvT7djkYBmp0dnPd3j4_aem_jEqqr4CO-eiFm37Jc44Vhw" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai RPG Game 12">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 13 -->
+                    <tr>
+                        <td>13</td>
+                        <td><img src="https://picsum.photos/seed/game13/100/100.jpg" alt="Game 13" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Horror Game 13">Sekai Horror Game 13</span><span class="voice-indicator"></span></td>
+                        <td>Horror</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/8f57a364-826a-4776-b896-c5f1c8e83ce9?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI4ZjU3YTM2NC04MjZhLTQ3NzYtYjg5Ni1jNWYxYzhlODNjZTkifQ.GPsXrKqMQop_FI9-PSekjFSH_jyyUbXa7Dxwl6Eu0d8&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_8f57a364-826a-4776-b896-c5f1c8e83ce9_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPepoRleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvs6HEh9aJFRqLMcWeE7YcuVjbI5Wku_nxBJR1jhCG9TiTzuD9v3PDUbA_yU_aem_yKZ1O9_oyllJ08NaW-6rgA" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Horror Game 13">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 14 -->
+                    <tr>
+                        <td>14</td>
+                        <td><img src="https://picsum.photos/seed/game14/100/100.jpg" alt="Game 14" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Platformer Game 14">Sekai Platformer Game 14</span><span class="voice-indicator"></span></td>
+                        <td>Platformer</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/57a7901a-e898-4fa8-9fd8-5b51a8eed551?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI1N2E3OTAxYS1lODk4LTRmYTgtOWZkOC01YjUxYThlZWQ1NTEifQ.XfgdfbvuhhWVuDRnYkHQZVvWIYeATXeLwPb7mlX2cCw&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_57a7901a-e898-4fa8-9fd8-5b51a8eed551_5612237_sms&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPezbtleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHhnF_nMXg_WQhMJs5YrO45uinCZh8I0WIsVTquepJpvT7djkYBmp0dnPd3j4_aem_jEqqr4CO-eiFm37Jc44Vhw" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Platformer Game 14">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 15 -->
+                    <tr>
+                        <td>15</td>
+                        <td><img src="https://picsum.photos/seed/game15/100/100.jpg" alt="Game 15" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Educational Game 15">Sekai Educational Game 15</span><span class="voice-indicator"></span></td>
+                        <td>Edukasyon</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/9df06057-04bd-4c43-91bc-eff0c449d2f3?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI5ZGYwNjA1Ny0wNGJkLTRjNDMtOTFiYy1lZmYwYzQ0OWQyZjMifQ.26jmwPa8lC8pDnM76DRdWO-HMD-TitIeZoqOfpWdLpI&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_9df06057-04bd-4c43-91bc-eff0c449d2f3_5612237_sms&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPeptRleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvs6HEh9aJFRqLMcWeE7YcuVjbI5Wku_nxBJR1jhCG9TiTzuD9v3PDUbA_yU_aem_yKZ1O9_oyllJ08NaW-6rgA" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Educational Game 15">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 16 -->
+                    <tr>
+                        <td>16</td>
+                        <td><img src="https://picsum.photos/seed/game16/100/100.jpg" alt="Game 16" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Music Game 16">Sekai Music Game 16</span><span class="voice-indicator"></span></td>
+                        <td>Musika</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/a1b42fda-3fee-4819-a9eb-ec068ed9147b?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiJhMWI0MmZkYS0zZmVlLTQ4MTktYTllYi1lYzA2OGVkOTE0N2IifQ.wvVvdr3YxcxrP8mTlArzRP-YOeZIi0wmIl7zMIa_kDE&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_a1b42fda-3fee-4819-a9eb-ec068ed9147b_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPepuVleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvCm4Hghq9c0p6B5ukAc4FjS42J3Pi2JW8rQcIp_mXYSeNxLvJJHAjNTDfJN_aem_CAZGKqaz42RY4dJn66UQkA" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Music Game 16">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 17 -->
+                    <tr>
+                        <td>17</td>
+                        <td><img src="https://picsum.photos/seed/game17/100/100.jpg" alt="Game 17" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Fighting Game 17">Sekai Fighting Game 17</span><span class="voice-indicator"></span></td>
+                        <td>Fighting</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/07cb92f8-0890-470c-aeed-f557a639340d?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiIwN2NiOTJmOC0wODkwLTQ3MGMtYWVlZC1mNTU3YTYzOTM0MGQifQ.UKJWdZ1HvGErq_7nuvEZ4vBdhQ_hqZ55Tyad13uxtMQ&expiresAt=null&fromPage=share&orientation=auto&fbclid=IwY2xjawPepv5leHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHm4rxSnaHiQEB2-5bfszafO0-79-ETj9AGKRXGW5RZiz-jq-_ox2O8-eaQk3_aem_RgC75PS807QV7USGIjW7hA" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Fighting Game 17">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 18 -->
+                    <tr>
+                        <td>18</td>
+                        <td><img src="https://picsum.photos/seed/game18/100/100.jpg" alt="Game 18" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Sandbox Game 18">Sekai Sandbox Game 18</span><span class="voice-indicator"></span></td>
+                        <td>Sandbox</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/afeee77b-177a-488c-9590-6083a40f89a7?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiJhZmVlZTc3Yi0xNzdhLTQ4OGMtOTU5MC02MDgzYTQwZjg5YTcifQ.oUzdDFYp6FCDU5nqmKK8YXWt3F4iUH_D_g2iRWU46ok&expiresAt=null&fromPage=share&orientation=auto&fbclid=IwY2xjawPepxlleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvGlf3SjJU6zLiojDtPhBeS3KSqn7tAsabz0TWhGeQA0ymcea8zX_9Se3Px1_aem__KTkgKUBGSsrrpPix7op-w" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Sandbox Game 18">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 19 -->
+                    <tr>
+                        <td>19</td>
+                        <td><img src="https://picsum.photos/seed/game19/100/100.jpg" alt="Game 19" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Survival Game 19">Sekai Survival Game 19</span><span class="voice-indicator"></span></td>
+                        <td>Survival</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/05a25e25-f61a-4616-9387-1187c0073912?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiIwNWEyNWUyNS1mNjFhLTQ2MTYtOTM4Ny0xMTg3YzAwNzM5MTIifQ.0pcXc9JuKvjGNK35wzdqHbpnKAtiVH0xEY7RyZaO-LQ&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_05a25e25-f61a-4616-9387-1187c0073912_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPepyxleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHgU_JsOaVxREKldCVnBlk5moVou40aLlrSwfKqtQONfPxrUa9d601Lk6Vhao_aem_zUCopYhAUwVTdG_Rr6UpjA" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Survival Game 19">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 20 -->
+                    <tr>
+                        <td>20</td>
+                        <td><img src="https://picsum.photos/seed/game20/100/100.jpg" alt="Game 20" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Stealth Game 20">Sekai Stealth Game 20</span><span class="voice-indicator"></span></td>
+                        <td>Stealth</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/e2234702-7c91-45ac-bfdd-1daad54aa983?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiJlMjIzNDcwMi03YzkxLTQ1YWMtYmZkZC0xZGFhZDU0YWE5ODMifQ.WeL5K3vUWdSOOMKkfgFURTCuF8hizW-2RUQB-Q0jL7c&expiresAt=null&fromPage=share&orientation=auto&fbclid=IwY2xjawPezfJleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHo8umt7wBhaX3Vz_-8CtWLTzyRN2ZRT53GAF7tAA9BnF6iilTt_AIYT6nhUe_aem_Q9FEF2oPMkFnXhPX57PweA" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Stealth Game 20">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 21 -->
+                    <tr>
+                        <td>21</td>
+                        <td><img src="https://picsum.photos/seed/game21/100/100.jpg" alt="Game 21" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Arcade Game 21">Sekai Arcade Game 21</span><span class="voice-indicator"></span></td>
+                        <td>Arcade</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/1827b434-a91c-49ba-ba4d-447c10d55da2?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiIxODI3YjQzNC1hOTFjLTQ5YmEtYmE0ZC00NDdjMTBkNTVkYTIifQ.6_CtA0BoBnN2vq59UuscFTIBPtYLrX9V6EnUTJ5KeCE&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_1827b434-a91c-49ba-ba4d-447c10d55da2_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPezglleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHhnF_nMXg_WQhMJs5YrO45uinCZh8I0WIsVTquepJpvT7djkYBmp0dnPd3j4_aem_jEqqr4CO-eiFm37Jc44Vhw" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Arcade Game 21">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 22 -->
+                    <tr>
+                        <td>22</td>
+                        <td><img src="https://picsum.photos/seed/game22/100/100.jpg" alt="Game 22" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Card Game 22">Sekai Card Game 22</span><span class="voice-indicator"></span></td>
+                        <td>Kard</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/45b417a1-5fac-41e6-80b4-5e0d45b8abb4?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI0NWI0MTdhMS01ZmFjLTQxZTYtODBiNC01ZTBkNDViOGFiYjQifQ.5SZL-jZ9Obp8wgkq2Drv-YM3Nms-_3KwyW_zTF9UGME&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_45b417a1-5fac-41e6-80b4-5e0d45b8abb4_5612237_sms&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPep2JleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHiklDx7ijHzoxqArV9Z9Gp1WEcOxF04Of07ashoguONR-wy3zB88RQ9NXTjP_aem_1LpZ7_UzXUUKAefYuN1k6A" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Card Game 22">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 23 -->
+                    <tr>
+                        <td>23</td>
+                        <td><img src="https://picsum.photos/seed/game23/100/100.jpg" alt="Game 23" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Board Game 23">Sekai Board Game 23</span><span class="voice-indicator"></span></td>
+                        <td>Board</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/3d06d0cb-8601-4fd8-a63b-a3d7058743be?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiIzZDA2ZDBjYi04NjAxLTRmZDgtYTYzYi1hM2Q3MDU4NzQzYmUifQ.cSkBZEddoUrJLvaZVg6sHPaCad-a69UzvMwBfsnHy4g&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_3d06d0cb-8601-4fd8-a63b-a3d7058743be_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPezjdleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvs6HEh9aJFRqLMcWeE7YcuVjbI5Wku_nxBJR1jhCG9TiTzuD9v3PDUbA_yU_aem_yKZ1O9_oyllJ08NaW-6rgA" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Board Game 23">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 24 -->
+                    <tr>
+                        <td>24</td>
+                        <td><img src="https://picsum.photos/seed/game24/100/100.jpg" alt="Game 24" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Word Game 24">Sekai Word Game 24</span><span class="voice-indicator"></span></td>
+                        <td>Salita</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/910d136f-9d0c-407c-bcca-67438f778c23?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI5MTBkMTM2Zi05ZDBjLTQwN2MtYmNjYS02NzQzOGY3NzhjMjMifQ.yH8xtg_6c2712mfrGqFiBh39Y8918ezBjsPbiyFwhS0&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_910d136f-9d0c-407c-bcca-67438f778c23_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPezlhleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvGlf3SjJU6zLiojDtPhBeS3KSqn7tAsabz0TWhGeQA0ymcea8zX_9Se3Px1_aem__KTkgKUBGSsrrpPix7op-w" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Word Game 24">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 25 -->
+                    <tr>
+                        <td>25</td>
+                        <td><img src="https://picsum.photos/seed/game25/100/100.jpg" alt="Game 25" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Trivia Game 25">Sekai Trivia Game 25</span><span class="voice-indicator"></span></td>
+                        <td>Trivia</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/166b1fbc-4811-48b8-8978-ab198226ed38?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiIxNjZiMWZiYy00ODExLTQ4YjgtODk3OC1hYjE5ODIyNmVkMzgifQ.I8H_88_XWoXBJk_wAuO967ZRYW6ZL95krk-fOzMg68M&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_166b1fbc-4811-48b8-8978-ab198226ed38_5612237_sms&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPezoRleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHkRCHw6dskdxGaFygkwTTnZKo5LCz4gCUW4-xuEKSVyQnv5mlAp3Y6-vRR1q_aem_PreGcgpLCrC-G5_UwqZtRQ" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Trivia Game 25">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 26 -->
+                    <tr>
+                        <td>26</td>
+                        <td><img src="https://picsum.photos/seed/game26/100/100.jpg" alt="Game 26" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Party Game 26">Sekai Party Game 26</span><span class="voice-indicator"></span></td>
+                        <td>Party</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/8968f7a4-3733-4b36-9c39-fe791e98e085?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI4OTY4ZjdhNC0zNzMzLTRiMzYtOWMzOS1mZTc5MWU5OGUwODUifQ.WT3xT0cdYaG_JvQrHgnp02GZkq1hrkuXaOZOBgHQkeY&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_8968f7a4-3733-4b36-9c39-fe791e98e085_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPezpRleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvGlf3SjJU6zLiojDtPhBeS3KSqn7tAsabz0TWhGeQA0ymcea8zX_9Se3Px1_aem__KTkgKUBGSsrrpPix7op-w" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Party Game 26">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 27 -->
+                    <tr>
+                        <td>27</td>
+                        <td><img src="https://picsum.photos/seed/game27/100/100.jpg" alt="Game 27" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Casino Game 27">Sekai Casino Game 27</span><span class="voice-indicator"></span></td>
+                        <td>Casino</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/community/9523a308-b254-4c9b-88de-a9d72dfb2d62?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI5NTIzYTMwOC1iMjU0LTRjOWItODhkZS1hOWQ3MmRmYjJkNjIifQ.831GnI55wTOwuOduOFgcO5zuQuGqFE1AWEU22mh_GuM&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_9523a308-b254-4c9b-88de-a9d72dfb2d62_5612237_sms&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPep7xleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHiklDx7ijHzoxqArV9Z9Gp1WEcOxF04Of07ashoguONR-wy3zB88RQ9NXTjP_aem_1LpZ7_UzXUUKAefYuN1k6A" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Casino Game 27">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 28 -->
+                    <tr>
+                        <td>28</td>
+                        <td><img src="https://picsum.photos/seed/game28/100/100.jpg" alt="Game 28" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Drawing Game 28">Sekai Drawing Game 28</span><span class="voice-indicator"></span></td>
+                        <td>Guhit</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/856c7932-55e6-4c9a-a5f7-8b07247f49c9?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI4NTZjNzkzMi01NWU2LTRjOWEtYTVmNy04YjA3MjQ3ZjQ5YzkifQ.HTwI1Tr1i6IAf8JZ_rmC4iubAm-2QwEfmbK7J26vX7s&expiresAt=null&fromPage=share&orientation=auto&fbclid=IwY2xjawPep9FleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvGlf3SjJU6zLiojDtPhBeS3KSqn7tAsabz0TWhGeQA0ymcea8zX_9Se3Px1_aem__KTkgKUBGSsrrpPix7op-w" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Drawing Game 28">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 29 -->
+                    <tr>
+                        <td>29</td>
+                        <td><img src="https://picsum.photos/seed/game29/100/100.jpg" alt="Game 29" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Quiz Game 29">Sekai Quiz Game 29</span><span class="voice-indicator"></span></td>
+                        <td>Quiz</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/4f5479bd-43a0-4192-b2d0-12a7160e2169?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiI0ZjU0NzliZC00M2EwLTQxOTItYjJkMC0xMmE3MTYwZTIxNjkifQ._k2TFUUXJSN1p0Z8uw5RGuq1rBXpL3nWIjuajVZi1h8&expiresAt=null&fromPage=share&orientation=auto&fbclid=IwY2xjawPezrNleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHm4rxSnaHiQEB2-5bfszafO0-79-ETj9AGKRXGW5RZiz-jq-_ox2O8-eaQk3_aem_RgC75PS807QV7USGIjW7hA" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Quiz Game 29">Buksan</a>
+                        </td>
+                    </tr>
+
+                    <!-- Game 30 -->
+                    <tr>
+                        <td>30</td>
+                        <td><img src="https://picsum.photos/seed/game30/100/100.jpg" alt="Game 30" class="game-image"></td>
+                        <td><span class="game-title" data-text="Sekai Cooking Game 30">Sekai Cooking Game 30</span><span class="voice-indicator"></span></td>
+                        <td>Cooking</td>
+                        <td>
+                            <a href="https://v1.prod.sekai.chat/g3-game/my/aac0726e-a891-4308-8f22-f55abedfbb15?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImdhbWVfaWQiOiJhYWMwNzI2ZS1hODkxLTQzMDgtOGYyMi1mNTVhYmVkZmJiMTUifQ.9OMAAcdyZz6KcPTEaMVc0snYAUGem1DXo-mLwrVJcTg&expiresAt=null&fromPage=share&orientation=auto&deep_link_value=g3_game_aac0726e-a891-4308-8f22-f55abedfbb15_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&fbclid=IwY2xjawPezs9leHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvGlf3SjJU6zLiojDtPhBeS3KSqn7tAsabz0TWhGeQA0ymcea8zX_9Se3Px1_aem__KTkgKUBGSsrrpPix7op-w" 
+                               class="game-link" data-link-text="Bubuksan ang Sekai Cooking Game 30">Buksan</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Sekai 166 Original Games. Lahat ng karapatan ay nakalaan.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize speech synthesis
+        const synth = window.speechSynthesis;
+        let currentVoice = null;
+        let maleVoice = null;
+        let femaleVoice = null;
+
+        // Load voices
+        function loadVoices() {
+            const voices = synth.getVoices();
+            
+            // Find male and female voices
+            maleVoice = voices.find(voice => voice.name.includes('Male') || voice.name.includes('male'));
+            femaleVoice = voices.find(voice => voice.name.includes('Female') || voice.name.includes('female'));
+            
+            // If no specific male/female voices found, use defaults
+            if (!maleVoice) maleVoice = voices[0];
+            if (!femaleVoice) femaleVoice = voices[1] || voices[0];
+            
+            // Set default voice to male
+            currentVoice = maleVoice;
+        }
+
+        // Load voices when available
+        if (synth.onvoiceschanged !== undefined) {
+            synth.onvoiceschanged = loadVoices;
+        }
+        
+        // Initial load
+        loadVoices();
+
+        // Speak text function
+        function speakText(text, voice) {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'tl-PH'; // Tagalog language
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            
+            if (voice) {
+                utterance.voice = voice;
+            }
+            
+            utterance.onstart = function() {
+                document.body.classList.add('speaking');
+            };
+            
+            utterance.onend = function() {
+                document.body.classList.remove('speaking');
+            };
+            
+            synth.speak(utterance);
+        }
+
+        // Set voice buttons
+        document.getElementById('maleVoiceBtn').addEventListener('click', function() {
+            currentVoice = maleVoice;
+            speakText("Lalaking boses ang napili.", currentVoice);
+        });
+
+        document.getElementById('femaleVoiceBtn').addEventListener('click', function() {
+            currentVoice = femaleVoice;
+            speakText("Babaying boses ang napili.", currentVoice);
+        });
+
+        document.getElementById('stopVoiceBtn').addEventListener('click', function() {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+        });
+
+        // Add click event to game titles
+        document.querySelectorAll('.game-title').forEach(title => {
+            title.addEventListener('click', function() {
+                const text = this.getAttribute('data-text');
+                speakText(text, currentVoice);
+            });
+        });
+
+        // Add click event to game links
+        document.querySelectorAll('.game-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const linkText = this.getAttribute('data-link-text');
+                
+                // Speak the link text first
+                speakText(linkText, currentVoice);
+                
+                // Open the link after a short delay
+                setTimeout(() => {
+                    window.open(this.getAttribute('href'), '_blank');
+                }, 1500);
+            });
+        });
+
+        // Add click event to game images
+        document.querySelectorAll('.game-image').forEach(img => {
+            img.addEventListener('click', function() {
+                const gameTitle = this.closest('tr').querySelector('.game-title').textContent;
+                speakText(`Tingnan ang larawan ng ${gameTitle}`, currentVoice);
+            });
+        });
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const rows = document.querySelectorAll('#gamesTable tbody tr');
+            
+            rows.forEach(row => {
+                const title = row.querySelector('.game-title').textContent.toLowerCase();
+                const category = row.querySelector('td:nth-child(4)').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || category.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+
+        // Image hover effect with hue/saturation
+        document.querySelectorAll('.game-image').forEach(img => {
+            img.addEventListener('mouseenter', function() {
+                this.style.filter = 'hue-rotate(30deg) saturate(1.5)';
+                this.style.boxShadow = '0 0 20px rgba(255, 154, 0, 0.7)';
+            });
+            
+            img.addEventListener('mouseleave', function() {
+                this.style.filter = '';
+                this.style.boxShadow = '';
+            });
+        });
+
+        // Welcome message on page load
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                speakText("Maligayang pagdating sa Sekai 166 Original Games 2026. Pindutin ang mga pamagat ng laro upang marinig ang kanilang mga pangalan.", currentVoice);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
